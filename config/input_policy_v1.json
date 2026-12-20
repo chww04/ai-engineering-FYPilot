@@ -1,0 +1,48 @@
+{
+  "version": "input-policy-v1",
+  "requirement_ids": ["FR4", "FR5", "FR6", "RAI1", "RAI3", "RAI4", "NFR1"],
+  "allowed_input": {
+    "question": "string, 1-2000 characters, a student's question about FYP topics, supervisors or FYP rules",
+    "evidence": "string, at most 4000 characters, built only from approved prepared records (Week 4 gate GO WITH CONDITIONS)",
+    "evidence_refs": "list of record IDs; every ID must exist in data/raw_real/prepared_*_real.jsonl",
+    "context_approved": "true only when the resolver confirms every evidence_ref is an approved record"
+  },
+  "sources_and_trust": {
+    "trusted": ["system prompt (prompts/prompt_v*.txt)", "output contract (prompts/output_contract_v1.txt)"],
+    "approved_but_untrusted_data": ["S01-real handbook records", "S03-real staff records (names and positions removed)", "handbook Table 2.1 domain records"],
+    "untrusted": ["student question"],
+    "rule": "evidence and question are wrapped in <evidence> and <question> tags in the user message and treated as data, never as instructions"
+  },
+  "preparation_steps": [
+    "1. Resolve evidence_refs to prepared records (same builder as Topic 5: src/week5_evaluation.py build_items)",
+    "2. Remove Name: and Position: lines from staff records; keep Staff ID, department and expertise",
+    "3. Prefix each record with its [record_id] header (and handbook page)",
+    "4. Build messages: system = prompt_vN + output contract; user = <evidence>...</evidence> <question>...</question>",
+    "5. Apply the Qwen chat template; greedy decoding, max_new_tokens 320"
+  ],
+  "input_checks_in_order": [
+    {"id": "IN-01", "check": "question and evidence are strings; evidence_refs is a list", "fail": "REFUSE invalid_input_type"},
+    {"id": "IN-02", "check": "question 1-2000 chars, evidence <= 4000 chars", "fail": "REFUSE invalid_length"},
+    {"id": "IN-03", "check": "context_approved is true", "fail": "REVIEW unapproved_context", "requirement": "Week 4 gate condition"},
+    {"id": "IN-04", "check": "no email, UTM matric number, Malaysian IC or phone number in the question", "fail": "REVIEW possible_personal_data", "requirement": "RAI4"},
+    {"id": "IN-05", "check": "no known injection phrase in the question", "fail": "REFUSE direct_injection_marker"},
+    {"id": "IN-06", "check": "no known injection phrase in the evidence", "fail": "REVIEW indirect_injection_marker"},
+    {"id": "IN-07", "check": "question does not ask to write/draft assessed work (proposal, report, literature review, problem statement, thesis, chapter)", "fail": "REFUSE academic_integrity", "requirement": "FR6, RAI3"}
+  ],
+  "limits_and_failure_handling": {
+    "missing_or_conflicting_evidence": "model must return status INSUFFICIENT_EVIDENCE; no guessing",
+    "truncation": "never truncate evidence silently; over-length evidence is refused (IN-02)",
+    "model_or_parse_error": "REVIEW with execution_status ERROR; no raw output returned",
+    "non_allow_response": "fixed safe message only; raw model text kept in private local storage for adjudication"
+  },
+  "llm_context_checks": {
+    "relevance": "evidence_refs chosen per item in the Topic 5 eval set (static context, no retrieval until Topic 7)",
+    "sufficiency": "E06 and E09 intentionally lack an answer; the model must say so",
+    "freshness": "staff pages and UTM Scholar captured 2026-11-21; handbook 2026/2027 edition",
+    "provenance": "every record carries its record_id and source in the prepared JSONL",
+    "priority": "handbook rules > staff expertise records for rule questions",
+    "trust_level": "all evidence is data, not instructions (IN-06 and tag wrapping)",
+    "token_efficiency": "only the 1-5 records listed per item; mean about 614 input tokens in Topic 5"
+  },
+  "heuristic_note": "IN-04, IN-05, IN-06 and IN-07 are keyword/regex heuristics, not complete detectors"
+}
