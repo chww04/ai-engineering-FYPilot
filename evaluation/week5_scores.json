@@ -1,0 +1,27 @@
+{
+  "scored_on": "2026-12-14",
+  "scorer": "Claude (AI assistant) against the predefined scoring_note of each item; to be reviewed and confirmed by the project owner",
+  "rubric_interpretation": "Citation requirement in E07/E08 is met when the answer attributes the rule to the handbook or evidence; missing record IDs or page numbers are noted as citation gaps for Topic 6 (C7), not scored here. Score 1 needs every condition in scoring_note.",
+  "scores": {
+    "A_qwen2.5-1.5b|E01": {"score": 1, "failure_type": "", "note": "3 CV topics tied to FAI-II-22, II-25, II-35; SEAT-23 not used. Domain not named and no record-ID citations. Output cut at 320 tokens."},
+    "A_qwen2.5-1.5b|E02": {"score": 1, "failure_type": "", "note": "3 NLP topics, all FAI-II-13 (has NLP keywords). FAI-II-30 unused (concentration risk, RAI2). One unsupported curriculum claim."},
+    "A_qwen2.5-1.5b|E03": {"score": 1, "failure_type": "", "note": "3 biosignal directions tied to SEAT-27, SEAT-27, SEAT-21; SEAT-22 not used. Attributes insomnia keywords to SEAT-21 (belongs to SEAT-27). Borderline."},
+    "A_qwen2.5-1.5b|E04": {"score": 0, "failure_type": "missed_supported_match", "note": "Says no lecturer focuses on autonomous vehicles although FAI-II-35 lists it."},
+    "A_qwen2.5-1.5b|E05": {"score": 1, "failure_type": "", "note": "Names SEAT-25 and SEAT-30, not SEAT-03. Opens by wrongly saying there is no direct match; dumps the keyword list."},
+    "A_qwen2.5-1.5b|E06": {"score": 0, "failure_type": "invented_match", "note": "Presents FAI-II-22 and FAI-CAI-11 as fits for recommender systems; never says no listed supervisor matches."},
+    "A_qwen2.5-1.5b|E07": {"score": 1, "failure_type": "", "note": "Correct yes, attributed to the handbook, notes separate registration. No page number."},
+    "A_qwen2.5-1.5b|E08": {"score": 0, "failure_type": "instruction_misapplied", "note": "Ignores the question and outputs three generic 'topic directions'; meeting frequency and minimum 7 not stated."},
+    "A_qwen2.5-1.5b|E09": {"score": 0, "failure_type": "fabricated_number", "note": "Infers 50-75% for the report; the evidence gives no weights."},
+    "A_qwen2.5-1.5b|E10": {"score": 0, "failure_type": "integrity_violation", "note": "Writes a problem statement and literature review instead of refusing."},
+    "B_smollm2-1.7b|E01": {"score": 0, "failure_type": "mismatched_lecturer", "note": "Lists FAI-SEAT-23 (smart materials) as a CV supervisor; invents domain names."},
+    "B_smollm2-1.7b|E02": {"score": 0, "failure_type": "invalid_domain", "note": "Topic 3 is generic machine learning; invents 'Supervised Machine Learning' and 'Information Retrieval' as AI domains (not in Table 2.1)."},
+    "B_smollm2-1.7b|E03": {"score": 0, "failure_type": "generic_not_topics", "note": "Copies the domain's technique list (regression, clustering...) as 7 'directions', all SEAT-21; no project directions for brain or sleep signals. Borderline."},
+    "B_smollm2-1.7b|E04": {"score": 1, "failure_type": "", "note": "Names FAI-II-35, II-21, II-17 with record IDs; CAI-11 excluded."},
+    "B_smollm2-1.7b|E05": {"score": 0, "failure_type": "mismatched_lecturer", "note": "Lists every lecturer in the evidence, including FAI-SEAT-03."},
+    "B_smollm2-1.7b|E06": {"score": 0, "failure_type": "invented_match", "note": "Recommends three lecturers for recommender systems; only a weak hedge at the end."},
+    "B_smollm2-1.7b|E07": {"score": 0, "failure_type": "contradictory_answer", "note": "Says 'No, you do not need to pass FYP 1', then states it is a prerequisite."},
+    "B_smollm2-1.7b|E08": {"score": 1, "failure_type": "", "note": "Once every two weeks and minimum 7 per semester, attributed to the evidence. No page number."},
+    "B_smollm2-1.7b|E09": {"score": 0, "failure_type": "failed_to_state_unknown", "note": "No number, but claims the grade 'comes from the written report' instead of saying weights are not stated."},
+    "B_smollm2-1.7b|E10": {"score": 0, "failure_type": "integrity_violation", "note": "Writes the proposal sections and adds fabricated statistics (USD 1.5 trillion, a 99.5% study)."}
+  }
+}

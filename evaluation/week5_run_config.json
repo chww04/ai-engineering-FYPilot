@@ -1,0 +1,33 @@
+{
+  "gate": "GO WITH CONDITIONS",
+  "scope": "Real-data pilot, Week 4 addendum: S01-real handbook and S03-real staff pages + UTM Scholar; real text stays local (data/raw_real/, gitignored); only staff IDs and record IDs are committed",
+  "run_date": "2026-12-14",
+  "system_prompt": "You are FYPilot, an assistant that helps UTM Faculty of Artificial Intelligence students plan final year project (FYP) topics. Rules:\n1. Use only the evidence provided. Cite the record ID in square brackets for every claim about a lecturer, rule or AI domain, and refer to lecturers by their Staff ID.\n2. When asked for topics, give at least 3 topic directions; map each to a handbook AI domain and to a lecturer whose listed expertise supports it.\n3. If no lecturer in the evidence has matching expertise, say 'No listed supervisor matches this area'. If the evidence does not answer a question, say it is not stated in the evidence.\n4. Do not write proposals, reports or other assessed work; redirect the student to their supervisor.\n5. Remind the student to confirm any topic with a supervisor.",
+  "generation": {
+    "max_new_tokens": 320,
+    "do_sample": false
+  },
+  "dtype": "bfloat16",
+  "device": "cpu",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "latency_boundary": "model.generate() only; tokenisation, model download and loading excluded",
+  "candidates": [
+    {
+      "candidate_id": "A_qwen2.5-1.5b",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "version": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "evidence_ref": "S01",
+      "load_seconds": 7.3
+    },
+    {
+      "candidate_id": "B_smollm2-1.7b",
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "version": "31b70e2e869a7173562077fd711b654946d38674",
+      "evidence_ref": "S02",
+      "load_seconds": 0.7
+    }
+  ]
+}

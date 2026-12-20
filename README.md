@@ -49,6 +49,8 @@ Real files live in `data/raw_real/` (gitignored); checksums and counts are in [`
 - [Week 4 — Data Quality & Bias Report](docs/week4_data_quality_report.md)
 - [Week 4 — Real-data pilot pipeline](src/real_pilot_pipeline.py)
 - [Week 4 — V2 architecture diagram](docs/week4_architecture_v2.jpg) (V1: [week2_architecture_v1.png](docs/week2_architecture_v1.png))
+- [Week 5: Model Selection Decision Record](docs/week5_model_selection_decision_record.md)
+- [Week 5: 10-item private evaluation set](evaluation/week5_private_eval.json), [results](evaluation/week5_evaluation_results.csv), [summary](evaluation/week5_summary.json), [runner](src/week5_evaluation.py)
 
 ![V2 Architecture (Week 4)](docs/week4_architecture_v2.jpg)
 
@@ -62,6 +64,7 @@ Real files live in `data/raw_real/` (gitignored); checksums and counts are in [`
 | W2 | Requirements, evaluation criteria + V1 architecture | docs/week2_*.md + architecture diagram | ✅ |
 | W3 | V1 data pipeline (PDF/TXT, synthetic practice data) | notebook + data inventory + pipeline diagram + prepared data & manifests | ✅ |
 | W4 | Data quality & bias audit | docs/week4_data_quality_report.md | ✅ |
+| W5 | Model selection (build / buy / adopt / adapt) + private mini evaluation | docs/week5_model_selection_decision_record.md + evaluation/ | ✅ (decision provisional) |
 
 ## Week 4 Quality Gate
 
@@ -72,3 +75,13 @@ Unresolved actions:
 - Novelty check against past FYPs moved to future work (needs a past-FYP title list from the FYP Committee).
 - Confirm the duplicate staff entry with the department.
 - Re-run `notebooks/week3_pipeline.ipynb` inside Colab.
+
+## Week 5 Model Selection
+
+**PROVISIONAL: Qwen2.5-1.5B-Instruct**, local runtime, unchanged weights (adopt). Two open-weight models were tested on the same 10 real-data items (same prompt, evidence and greedy settings, CPU): Qwen2.5-1.5B-Instruct scored 5/10 (3/3 on topic recommendation), SmolLM2-1.7B-Instruct scored 2/10. Gemini 3.1 Flash-Lite was compared on paper but not tested: its free tier reuses content, which conflicts with the Week 4 condition that real text stays local.
+
+Unresolved actions:
+- Both models failed all three risk probes (no-match domain, unanswerable rule, proposal-writing refusal): Topic 6 prompts, structured output and the input control must be added and the same 10 items rerun. Topic 5 quality threshold is 9/10.
+- Latency was measured on a 2-core CPU only (median 38.9 s); re-measure on Colab GPU against NFR1 (p90 < 5 s).
+- Embedding model for hybrid retrieval deferred to Topic 7.
+- Owner to review the AI-assisted scores in `evaluation/week5_scores.json`.

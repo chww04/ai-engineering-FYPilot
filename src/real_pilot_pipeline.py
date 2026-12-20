@@ -26,8 +26,9 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
-RAW = Path("data/raw_real")
-MANIFEST = Path("data/real_data_manifest.json")
+ROOT = Path(__file__).resolve().parent.parent  # repo root, so the script runs from any folder
+RAW = ROOT / "data" / "raw_real"
+MANIFEST = ROOT / "data" / "real_data_manifest.json"
 HANDBOOK = "Handbook FYP BAI 20262027.pdf"
 RETRIEVED = "2026-11-21"
 DEPARTMENTS = {

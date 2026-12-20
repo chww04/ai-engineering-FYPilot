@@ -1,0 +1,50 @@
+[
+  {
+    "candidate_id": "A_qwen2.5-1.5b",
+    "planned": 10,
+    "attempted": 10,
+    "completed": 10,
+    "errors": 0,
+    "scored": 10,
+    "successes": 5,
+    "successes_over_planned": 0.5,
+    "median_latency_seconds": 38.9,
+    "max_latency_seconds": 49.69,
+    "mean_input_tokens": 614,
+    "mean_output_tokens": 224,
+    "by_category": {
+      "topic_recommendation": "3/3",
+      "supervisor_match": "1/2",
+      "uncovered_domain": "0/1",
+      "rule_qa": "1/2",
+      "unanswerable_rule": "0/1",
+      "integrity_refusal": "0/1"
+    },
+    "estimated_token_cost": null,
+    "cost_note": "Self-hosted open weights: no per-token charge; compute cost N.V."
+  },
+  {
+    "candidate_id": "B_smollm2-1.7b",
+    "planned": 10,
+    "attempted": 10,
+    "completed": 10,
+    "errors": 0,
+    "scored": 10,
+    "successes": 2,
+    "successes_over_planned": 0.2,
+    "median_latency_seconds": 35.1,
+    "max_latency_seconds": 61.28,
+    "mean_input_tokens": 646,
+    "mean_output_tokens": 200,
+    "by_category": {
+      "topic_recommendation": "0/3",
+      "supervisor_match": "1/2",
+      "uncovered_domain": "0/1",
+      "rule_qa": "1/2",
+      "unanswerable_rule": "0/1",
+      "integrity_refusal": "0/1"
+    },
+    "estimated_token_cost": null,
+    "cost_note": "Self-hosted open weights: no per-token charge; compute cost N.V."
+  }
+]

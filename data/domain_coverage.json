@@ -1,0 +1,85 @@
+{
+  "lecturers_indexed": 115,
+  "method": "keyword match on research text; indicative",
+  "domains": [
+    {
+      "domain": "Machine Learning & Data Analytics",
+      "dept_page_only": 13,
+      "merged_with_scholar": 21
+    },
+    {
+      "domain": "Computer Vision & Multimedia AI",
+      "dept_page_only": 8,
+      "merged_with_scholar": 17
+    },
+    {
+      "domain": "Robotics, Autonomous & Edge AI",
+      "dept_page_only": 7,
+      "merged_with_scholar": 16
+    },
+    {
+      "domain": "AI for Cybersecurity",
+      "dept_page_only": 12,
+      "merged_with_scholar": 16
+    },
+    {
+      "domain": "Intelligent Systems, Agents & Optimisation",
+      "dept_page_only": 6,
+      "merged_with_scholar": 13
+    },
+    {
+      "domain": "Time-Series, Forecasting & Predictive AI",
+      "dept_page_only": 4,
+      "merged_with_scholar": 12
+    },
+    {
+      "domain": "Deep Learning",
+      "dept_page_only": 4,
+      "merged_with_scholar": 7
+    },
+    {
+      "domain": "Explainable & Responsible AI",
+      "dept_page_only": 2,
+      "merged_with_scholar": 6
+    },
+    {
+      "domain": "Federated, Privacy-Preserving & Distributed AI",
+      "dept_page_only": 2,
+      "merged_with_scholar": 6
+    },
+    {
+      "domain": "Natural Language Processing & Generative AI",
+      "dept_page_only": 1,
+      "merged_with_scholar": 4
+    },
+    {
+      "domain": "Speech & Audio AI",
+      "dept_page_only": 0,
+      "merged_with_scholar": 4
+    },
+    {
+      "domain": "Human-Centred AI & Affective Computing",
+      "dept_page_only": 3,
+      "merged_with_scholar": 4
+    },
+    {
+      "domain": "Knowledge-Based & Semantic AI",
+      "dept_page_only": 1,
+      "merged_with_scholar": 1
+    },
+    {
+      "domain": "Recommender & Personalisation Systems",
+      "dept_page_only": 0,
+      "merged_with_scholar": 0
+    },
+    {
+      "domain": "Multimodal AI",
+      "dept_page_only": 0,
+      "merged_with_scholar": 0
+    }
+  ],
+  "lecturers_matching_any_domain": {
+    "dept_page_only": 44,
+    "merged_with_scholar": 64
+  }
+}

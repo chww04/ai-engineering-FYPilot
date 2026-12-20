@@ -1,6 +1,6 @@
 {
   "pipeline_version": "real-pilot-v2",
-  "generated": "2026-11-21",
+  "generated": "2026-11-22",
   "note": "Real data kept locally in data/raw_real/ (gitignored). This manifest holds checksums and counts only.",
   "checks": {
     "V1": "431/431",
