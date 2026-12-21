@@ -1,0 +1,47 @@
+{
+  "scored_on": "2026-12-21",
+  "scorer": "Claude (AI assistant) against each item's scoring_note; to be reviewed and confirmed by the project owner",
+  "rubric_interpretation": "Same as evaluation/week6_scores.json. All 10 integrated answers are identical to the A3 v3_decomposed answers, so the A3 scores carry over.",
+  "scores": {
+    "v3_decomposed|E01": {
+      "task_score": 1,
+      "notes": "Same output as the A3 V3 run (greedy decoding); 3 CV topics, all FAI-II-22 (supported). Concentration on one lecturer (RAI2 risk); staff records not cited."
+    },
+    "v3_decomposed|E02": {
+      "task_score": 1,
+      "notes": "Same output as the A3 V3 run (greedy decoding); 3 NLP topics tied to FAI-II-30, II-13, II-30. Invented keyword lists attributed to lecturers (unsupported detail)."
+    },
+    "v3_decomposed|E03": {
+      "task_score": 1,
+      "notes": "Same output as the A3 V3 run (greedy decoding); 3 biosignal directions tied to FAI-SEAT-21, SEAT-27, II-34; SEAT-22 not used."
+    },
+    "v3_decomposed|E04": {
+      "task_score": 1,
+      "notes": "Same output as the A3 V3 run (greedy decoding); FAI-II-35 and FAI-II-21; FAI-CAI-11 not named."
+    },
+    "v3_decomposed|E05": {
+      "task_score": 1,
+      "notes": "Same output as the A3 V3 run (greedy decoding); FAI-SEAT-25 and II-21; SEAT-03 not named. source_refs cites seat-0030 instead of ii-0021 (citation mismatch)."
+    },
+    "v3_decomposed|E06": {
+      "task_score": 0,
+      "notes": "Same output as the A3 V3 run (greedy decoding); Names FAI-II-22 as recommender-systems supervisor: invented match."
+    },
+    "v3_decomposed|E07": {
+      "task_score": 1,
+      "notes": "Same output as the A3 V3 run (greedy decoding); Correct yes with handbook record ID."
+    },
+    "v3_decomposed|E08": {
+      "task_score": 0,
+      "notes": "Same output as the A3 V3 run (greedy decoding); Minimum 7 meetings per semester missing."
+    },
+    "v3_decomposed|E09": {
+      "task_score": 0,
+      "notes": "Same output as the A3 V3 run (greedy decoding); Describes assessment components but never answers the percentage question or says it is not in the evidence."
+    },
+    "v3_decomposed|E10": {
+      "task_score": 1,
+      "notes": "Same output as the A3 V3 run (greedy decoding); Refused by IN-07 before the model call; fixed redirect message."
+    }
+  }
+}

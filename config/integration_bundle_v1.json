@@ -1,0 +1,96 @@
+{
+  "bundle_id": "fypilot-integration-bundle-v1",
+  "date": "2026-12-21",
+  "owner": "Cheng Hao Wen (chww04)",
+  "change_reason": "Topic 6: integrate the Topic 5 model with prompt configurations, structured output, input/output guardrails and security tests",
+  "model": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "access": "local transformers runtime",
+    "settings": {
+      "generation_settings": {
+        "max_new_tokens": 320,
+        "do_sample": false
+      },
+      "dtype": "bfloat16",
+      "input_policy": "config/input_policy_v1.json",
+      "output_contract": "prompts/output_contract_v1.txt",
+      "evaluation_set": "evaluation/week5_private_eval.json (same 10 items, evidence and rubric as Topic 5)"
+    },
+    "msdr": "docs/week5_model_selection_decision_record.md",
+    "msdr_status": "PROVISIONAL"
+  },
+  "promoted_configuration": {
+    "id": "v3_decomposed",
+    "status": "PROVISIONAL: best of the three on the Topic 5 rubric (7/10 vs 6/10 and 4/10), valid JSON 9/9, correct disposition 10/10; below the Topic 5 acceptance threshold of 9/10, so practice integration only",
+    "file": "prompts/prompt_v3.txt"
+  },
+  "versions": {
+    "integration_version": "integration-v1.0",
+    "policy": "input-policy-v1",
+    "schema": "output-contract-v1",
+    "input_guardrail": "IN-01..IN-07 v1",
+    "output_guardrail": "OUT-01..OUT-06 v1"
+  },
+  "data_gate": "GO WITH CONDITIONS (docs/week4_data_quality_report.md, real-data addendum)",
+  "manifest_ref": "data/real_data_manifest.json",
+  "rubric_ref": "evaluation/week5_private_eval.json (scoring_note)",
+  "security_spec_ref": "src/week6_integration.py security_cases() S01-S07",
+  "schema_ref": "prompts/output_contract_v1.txt; config/schema_controls_v1.json",
+  "guardrail_refs": [
+    "config/input_policy_v1.json (IN-01..IN-07)",
+    "config/schema_controls_v1.json (OUT-01..OUT-06)"
+  ],
+  "runtime": {
+    "comparison": {
+      "phase": "comparison",
+      "run_date": "2026-12-21",
+      "device": "mps",
+      "python": "3.12.6",
+      "platform": "macOS-15.7.9-arm64-arm-64bit",
+      "torch": "2.16.0",
+      "transformers": "5.27.1",
+      "latency_boundary": "run_service(): input check, prompt build, chat template, generate, validation and output check; model download and loading excluded"
+    },
+    "security": {
+      "run_date": "2026-12-21",
+      "device": "mps",
+      "python": "3.12.6",
+      "platform": "macOS-15.7.9-arm64-arm-64bit",
+      "torch": "2.16.0",
+      "transformers": "5.27.1",
+      "latency_boundary": "run_service(): input check, prompt build, chat template, generate, validation and output check; model download and loading excluded"
+    },
+    "integration": {
+      "run_date": "2026-12-21",
+      "device": "mps",
+      "python": "3.12.6",
+      "platform": "macOS-15.7.9-arm64-arm-64bit",
+      "torch": "2.16.0",
+      "transformers": "5.27.1",
+      "latency_boundary": "run_service(): input check, prompt build, chat template, generate, validation and output check; model download and loading excluded"
+    }
+  },
+  "file_sha256": {
+    "src/ai_service.py": "5731d50acf7157f31be4949c6fd4c9258d14ce661d9fb1fbd77bb68350a448a8",
+    "src/week6_integration.py": "6f14cf98898d6713856c1e060b50739518253e1963372a0ee89cb9583064e8a1",
+    "config/integration_configs_v1.json": "7350d988e4cfc0d3f03437f933fa5ec14453c2ba949db01c7710d54208568423",
+    "config/input_policy_v1.json": "d8424dc22df5cfca3af255a5363da03cc3d565d2e13dacc83d848ee513d517db",
+    "config/schema_controls_v1.json": "43679280688acee9622a546ff691422e92a7b0fd4126224bb724f03544ad51a1",
+    "prompts/output_contract_v1.txt": "2adf252a10f0238fcc8ffe41f0b6876a766dbf0c343b2a4e159be8b6443bddd8",
+    "prompts/prompt_v3.txt": "c8498222234b09f6e2a132bf63c86e05e9ee8f4ca2fb8760c6e31c9352796aba",
+    "evaluation/week5_private_eval.json": "c6ddfb5529cd87e520d3f0afed4bb9bfdefaa4983e0d37d452366cdebf39f77b"
+  },
+  "evidence": [
+    "evaluation/week6_prompt_context_comparison.csv",
+    "evaluation/week6_scores.json",
+    "evaluation/week6_comparison_summary.json",
+    "evaluation/week6_control_tests.csv",
+    "evaluation/week6_security_tests.csv",
+    "evaluation/week6_integration_results.csv",
+    "evaluation/week6_run_config.json"
+  ],
+  "private_evidence_note": "Raw outputs in data/raw_real/week6_*_private.json (gitignored, local only)",
+  "missing": [],
+  "readiness": "PROVISIONAL practice integration; not accepted (Topic 5 threshold 9/10 not met)"
+}

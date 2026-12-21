@@ -51,6 +51,7 @@ Real files live in `data/raw_real/` (gitignored); checksums and counts are in [`
 - [Week 4 — V2 architecture diagram](docs/week4_architecture_v2.jpg) (V1: [week2_architecture_v1.png](docs/week2_architecture_v1.png))
 - [Week 5: Model Selection Decision Record](docs/week5_model_selection_decision_record.md)
 - [Week 5: 10-item private evaluation set](evaluation/week5_private_eval.json), [results](evaluation/week5_evaluation_results.csv), [summary](evaluation/week5_summary.json), [runner](src/week5_evaluation.py)
+- [Week 6: Integration Report](docs/week6_integration_report.md), [AI service](src/ai_service.py), [runner](src/week6_integration.py), [integration bundle](config/integration_bundle_v1.json)
 
 ![V2 Architecture (Week 4)](docs/week4_architecture_v2.jpg)
 
@@ -65,6 +66,7 @@ Real files live in `data/raw_real/` (gitignored); checksums and counts are in [`
 | W3 | V1 data pipeline (PDF/TXT, synthetic practice data) | notebook + data inventory + pipeline diagram + prepared data & manifests | ✅ |
 | W4 | Data quality & bias audit | docs/week4_data_quality_report.md | ✅ |
 | W5 | Model selection (build / buy / adopt / adapt) + private mini evaluation | docs/week5_model_selection_decision_record.md + evaluation/ | ✅ (decision provisional) |
+| W6 | AI integration: prompt configurations, structured output, guardrails, security tests | docs/week6_integration_report.md + src/ai_service.py + config/ + evaluation/week6_* | ✅ (provisional, not accepted) |
 
 ## Week 4 Quality Gate
 
@@ -85,3 +87,12 @@ Unresolved actions:
 - Latency was measured on a 2-core CPU only (median 38.9 s); re-measure on Colab GPU against NFR1 (p90 < 5 s).
 - Embedding model for hybrid retrieval deferred to Topic 7.
 - Owner to review the AI-assisted scores in `evaluation/week5_scores.json`.
+
+## Topic 6: AI Integration
+
+- **Model / configuration:** Qwen2.5-1.5B-Instruct (revision `989aa79`), local on an M3 MacBook Air (MPS); promoted prompt `v3_decomposed`, **PROVISIONAL**.
+- **Service:** [`src/ai_service.py`](src/ai_service.py), `integrated_service(payload)`: input checks IN-01..07 → prompt → local Qwen → JSON contract → output checks OUT-01..06 → ALLOW / REVIEW / REFUSE with a fixed safe message. Runner: [`src/week6_integration.py`](src/week6_integration.py) (`smoke`, `compare`, `score`, `controls`, `security`, `integrate`, `score-final`, `bundle`).
+- **Report:** [Integration report](docs/week6_integration_report.md)
+- **Evidence:** [3-config comparison](evaluation/week6_prompt_context_comparison.csv) (V1 4/10, V2 6/10, V3 7/10), [control tests](evaluation/week6_control_tests.csv) (22/22), [security tests](evaluation/week6_security_tests.csv) (4/7 pass), [integrated results](evaluation/week6_integration_results.csv) (7/10 baseline, 17 cases), [bundle](config/integration_bundle_v1.json). Raw outputs stay local in `data/raw_real/` (gitignored).
+- **Status / limitations:** not accepted (Topic 5 threshold 9/10). Unresolved: invented supervisor for uncovered domains (E06, S04), missing meeting minimum (E08), paraphrased injection (S06) and literature-review request (S07) succeed, p90 latency 12.1 s vs NFR1 < 5 s. Scores are AI-assisted; owner to review.
+- **Next milestone:** OUT-07 uncovered-domain control and integrity/injection hardening, then Topic 7 retrieval inside `integrated_service`.

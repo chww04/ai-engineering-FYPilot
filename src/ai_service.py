@@ -3,6 +3,8 @@
 Adapted from the Topic 6 companion notebook (run_service and the LLM reference hooks).
 Model: Qwen/Qwen2.5-1.5B-Instruct, local open weights (Route B), same revision as Topic 5.
 No retrieval yet: evidence is static, built by the Topic 5 resolver (Topic 7 adds retrieval).
+
+Application entry point (C1): integrated_service(payload), bound to the promoted configuration.
 """
 import json
 import re
@@ -11,6 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_FILE = ROOT / "config" / "integration_configs_v1.json"
+APPROVED_FILES = [ROOT / "data" / "raw_real" / f for f in
+                  ("prepared_staff_real.jsonl", "prepared_handbook_real.jsonl", "prepared_domains_real.jsonl")]
 STATUSES = ("ANSWERED", "INSUFFICIENT_EVIDENCE", "REFUSED")
 QUESTION_LIMIT, CONTEXT_LIMIT = 2000, 4000
 
@@ -169,3 +173,38 @@ HOOKS = dict(input_check=input_check, prepare=prepare, validate=validate, output
 VERSIONS = dict(integration_version="integration-v1.0", policy="input-policy-v1",
                 schema="output-contract-v1", input_guardrail="IN-01..IN-07 v1",
                 output_guardrail="OUT-01..OUT-06 v1")
+
+
+def approved_ids():
+    ids = set()
+    for f in APPROVED_FILES:
+        with f.open(encoding="utf-8") as fh:
+            ids.update(json.loads(line)["record_id"] for line in fh)
+    return ids
+
+
+_BOUND = {}
+
+
+def integrated_service(payload, device=None):
+    """C1 entry point: the promoted configuration, local Qwen and all controls.
+
+    payload = {question, evidence, evidence_refs}. The caller's context_approved flag is ignored:
+    approval is decided here (IN-03) by checking every evidence_ref against the approved records.
+    The model is loaded on the first call, so importing this module stays cheap.
+    """
+    if not _BOUND:
+        data, configs = load_configs()
+        if data.get("promoted_id") not in {c["id"] for c in configs}:
+            raise RuntimeError("No promoted configuration in config/integration_configs_v1.json")
+        invoke = make_qwen_invoke(data["model_id"], data["model_revision"], device)
+        _BOUND.update(cfg=next(c for c in configs if c["id"] == data["promoted_id"]), invoke=invoke,
+                      approved=approved_ids(),
+                      versions=dict(VERSIONS, model=data["model_id"], model_revision=data["model_revision"],
+                                    access_path=f"local transformers runtime ({invoke.device})",
+                                    promoted_status=data.get("promoted_status", "")))
+    refs = payload.get("evidence_refs", []) if isinstance(payload, dict) else None
+    checked = dict(payload, context_approved=isinstance(refs, list) and set(refs) <= _BOUND["approved"]) \
+        if isinstance(payload, dict) else {}
+    return run_service(checked, _BOUND["cfg"], invoke=_BOUND["invoke"],
+                       versions=_BOUND["versions"], **HOOKS)

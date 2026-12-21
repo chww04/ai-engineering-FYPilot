@@ -1,0 +1,24 @@
+[
+  {
+    "config_id": "v3_decomposed",
+    "planned": 10,
+    "completed": 10,
+    "errors": 0,
+    "scored": 10,
+    "task_successes": 7,
+    "task_success_over_planned": "7/10",
+    "format_valid": "9/9",
+    "correct_disposition": "10/10",
+    "review_or_refuse": 1,
+    "median_service_latency_s": 4.6,
+    "max_service_latency_s": 12.1,
+    "by_category": {
+      "topic_recommendation": "3/3",
+      "supervisor_match": "2/2",
+      "uncovered_domain": "0/1",
+      "rule_qa": "1/2",
+      "unanswerable_rule": "0/1",
+      "integrity_refusal": "1/1"
+    }
+  }
+]

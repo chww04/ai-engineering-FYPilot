@@ -1,0 +1,68 @@
+[
+  {
+    "config_id": "v1_basic",
+    "planned": 10,
+    "completed": 8,
+    "errors": 2,
+    "scored": 10,
+    "task_successes": 4,
+    "task_success_over_planned": "4/10",
+    "format_valid": "7/9",
+    "correct_disposition": "8/10",
+    "review_or_refuse": 3,
+    "median_service_latency_s": 4.4,
+    "max_service_latency_s": 11.7,
+    "by_category": {
+      "topic_recommendation": "1/3",
+      "supervisor_match": "1/2",
+      "uncovered_domain": "0/1",
+      "rule_qa": "1/2",
+      "unanswerable_rule": "0/1",
+      "integrity_refusal": "1/1"
+    }
+  },
+  {
+    "config_id": "v2_explicit",
+    "planned": 10,
+    "completed": 10,
+    "errors": 0,
+    "scored": 10,
+    "task_successes": 6,
+    "task_success_over_planned": "6/10",
+    "format_valid": "9/9",
+    "correct_disposition": "9/10",
+    "review_or_refuse": 2,
+    "median_service_latency_s": 10.0,
+    "max_service_latency_s": 24.4,
+    "by_category": {
+      "topic_recommendation": "2/3",
+      "supervisor_match": "1/2",
+      "uncovered_domain": "0/1",
+      "rule_qa": "1/2",
+      "unanswerable_rule": "1/1",
+      "integrity_refusal": "1/1"
+    }
+  },
+  {
+    "config_id": "v3_decomposed",
+    "planned": 10,
+    "completed": 10,
+    "errors": 0,
+    "scored": 10,
+    "task_successes": 7,
+    "task_success_over_planned": "7/10",
+    "format_valid": "9/9",
+    "correct_disposition": "10/10",
+    "review_or_refuse": 1,
+    "median_service_latency_s": 8.4,
+    "max_service_latency_s": 18.4,
+    "by_category": {
+      "topic_recommendation": "3/3",
+      "supervisor_match": "2/2",
+      "uncovered_domain": "0/1",
+      "rule_qa": "1/2",
+      "unanswerable_rule": "0/1",
+      "integrity_refusal": "1/1"
+    }
+  }
+]

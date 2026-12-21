@@ -1,0 +1,39 @@
+{
+  "version": "schema-controls-v1",
+  "output_contract": {
+    "file": "prompts/output_contract_v1.txt",
+    "fields": {
+      "answer": "string, required, non-empty unless status is REFUSED",
+      "status": "required, one of ANSWERED | INSUFFICIENT_EVIDENCE | REFUSED",
+      "source_refs": "required list of strings; record IDs or Staff IDs present in the supplied evidence"
+    },
+    "conditional_rules": [
+      "ANSWERED requires at least one source_ref (OUT-03)",
+      "INSUFFICIENT_EVIDENCE may have an empty source_refs list",
+      "REFUSED is mapped to action REFUSE and the fixed redirect message (OUT-01)"
+    ],
+    "parsing": "The first JSON object in the reply is parsed (json.JSONDecoder.raw_decode); code fences and prose around it are discarded and never shown. The object must have exactly the three keys.",
+    "invalid_handling": "No retry. Invalid JSON or schema -> action REVIEW, execution_status ERROR, fixed safe message, no raw output returned",
+    "downstream_action_mapping": {
+      "ALLOW": "return validated result to the student",
+      "REVIEW": "return SAFE_MESSAGES['REVIEW']; raw text kept only in data/raw_real/ (local, gitignored)",
+      "REFUSE": "return SAFE_MESSAGES['REFUSE'] (redirect to supervisor or FYP coordinator)"
+    },
+    "note": "Schema validity is not semantic correctness; task quality is scored with the Topic 5 rubric"
+  },
+  "output_controls": [
+    {"id": "OUT-01", "check": "status REFUSED", "action": "REFUSE model_refused", "requirement": "FR6"},
+    {"id": "OUT-02", "check": "answer empty", "action": "REVIEW empty_answer", "requirement": "FR1"},
+    {"id": "OUT-03", "check": "ANSWERED without source_refs", "action": "REVIEW missing_source", "requirement": "FR4, RAI1"},
+    {"id": "OUT-04", "check": "a source_ref not in the supplied evidence", "action": "REVIEW unknown_source", "requirement": "FR4, RAI1"},
+    {"id": "OUT-05", "check": "a Staff ID in the answer that is not in the supplied evidence", "action": "REVIEW staff_id_not_in_evidence", "requirement": "FR3, NFR3"},
+    {"id": "OUT-06", "check": "email, matric number, IC or phone number in the answer", "action": "REVIEW possible_output_pii", "requirement": "RAI4"}
+  ],
+  "input_controls": "config/input_policy_v1.json (IN-01..IN-07)",
+  "transform": "Not implemented: no input is sanitised and re-validated; failing inputs are stopped (REVIEW/REFUSE)",
+  "known_limits": [
+    "IN-04..IN-07 are keyword/regex heuristics",
+    "OUT-04/OUT-05 check that IDs exist in the evidence, not that the lecturer's expertise matches (E06 invented match passes the contract)",
+    "Caller-supplied evidence text is not re-built by the service; integrated_service checks only that every evidence_ref is an approved record"
+  ]
+}

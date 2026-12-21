@@ -3,23 +3,36 @@
   "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
   "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
   "fixed_for_all_configs": {
-    "generation_settings": {"max_new_tokens": 320, "do_sample": false},
+    "generation_settings": {
+      "max_new_tokens": 320,
+      "do_sample": false
+    },
     "dtype": "bfloat16",
     "input_policy": "config/input_policy_v1.json",
     "output_contract": "prompts/output_contract_v1.txt",
     "evaluation_set": "evaluation/week5_private_eval.json (same 10 items, evidence and rubric as Topic 5)"
   },
   "configs": [
-    {"id": "v1_basic", "prompt_file": "prompts/prompt_v1.txt",
-     "change_from_baseline": "baseline: role + scope + admit insufficient evidence",
-     "hypothesis": "reference point; expected to miss citations, staff mapping and refusal behaviour"},
-    {"id": "v2_explicit", "prompt_file": "prompts/prompt_v2.txt",
-     "change_from_baseline": "explicit rules (the Topic 5 system prompt): citation, 3 topics mapped to domain + Staff ID, no-match wording, no assessed work",
-     "hypothesis": "matches Topic 5 behaviour (5/10) plus JSON contract; better grounding than V1"},
-    {"id": "v3_decomposed", "prompt_file": "prompts/prompt_v3.txt",
-     "change_from_baseline": "same rules as V2 as ordered checks: scope -> evidence -> gaps -> answer",
-     "hypothesis": "may fix E06/E09 gap handling; risk: longer prompt confuses a 1.5B model"}
+    {
+      "id": "v1_basic",
+      "prompt_file": "prompts/prompt_v1.txt",
+      "change_from_baseline": "baseline: role + scope + admit insufficient evidence",
+      "hypothesis": "reference point; expected to miss citations, staff mapping and refusal behaviour"
+    },
+    {
+      "id": "v2_explicit",
+      "prompt_file": "prompts/prompt_v2.txt",
+      "change_from_baseline": "explicit rules (the Topic 5 system prompt): citation, 3 topics mapped to domain + Staff ID, no-match wording, no assessed work",
+      "hypothesis": "matches Topic 5 behaviour (5/10) plus JSON contract; better grounding than V1"
+    },
+    {
+      "id": "v3_decomposed",
+      "prompt_file": "prompts/prompt_v3.txt",
+      "change_from_baseline": "same rules as V2 as ordered checks: scope -> evidence -> gaps -> answer",
+      "hypothesis": "may fix E06/E09 gap handling; risk: longer prompt confuses a 1.5B model"
+    }
   ],
-  "promoted_id": null,
-  "promoted_note": "Set after scoring evaluation/week6_prompt_context_comparison.csv; do not default to V3"
+  "promoted_id": "v3_decomposed",
+  "promoted_note": "Chosen from evaluation/week6_comparison_summary.json (AI-assisted scores, owner to review); not chosen by order",
+  "promoted_status": "PROVISIONAL: best of the three on the Topic 5 rubric (7/10 vs 6/10 and 4/10), valid JSON 9/9, correct disposition 10/10; below the Topic 5 acceptance threshold of 9/10, so practice integration only"
 }

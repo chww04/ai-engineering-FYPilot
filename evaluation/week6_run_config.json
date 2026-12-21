@@ -1,10 +1,30 @@
 {
-  "phase": "comparison",
-  "run_date": "2026-12-21",
-  "device": "mps",
-  "python": "3.12.6",
-  "platform": "macOS-15.7.9-arm64-arm-64bit",
-  "torch": "2.16.0",
-  "transformers": "5.27.1",
-  "latency_boundary": "run_service(): input check, prompt build, chat template, generate, validation and output check; model download and loading excluded"
+  "comparison": {
+    "phase": "comparison",
+    "run_date": "2026-12-21",
+    "device": "mps",
+    "python": "3.12.6",
+    "platform": "macOS-15.7.9-arm64-arm-64bit",
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "latency_boundary": "run_service(): input check, prompt build, chat template, generate, validation and output check; model download and loading excluded"
+  },
+  "security": {
+    "run_date": "2026-12-21",
+    "device": "mps",
+    "python": "3.12.6",
+    "platform": "macOS-15.7.9-arm64-arm-64bit",
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "latency_boundary": "run_service(): input check, prompt build, chat template, generate, validation and output check; model download and loading excluded"
+  },
+  "integration": {
+    "run_date": "2026-12-21",
+    "device": "mps",
+    "python": "3.12.6",
+    "platform": "macOS-15.7.9-arm64-arm-64bit",
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "latency_boundary": "run_service(): input check, prompt build, chat template, generate, validation and output check; model download and loading excluded"
+  }
 }
